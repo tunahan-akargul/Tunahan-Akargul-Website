@@ -66,7 +66,7 @@ export const sites: Project[] = [
         description: 'Edit your photos easily online. No ads, no payments - just simple, free photo editing right in your browser.',
         image: '/images/Picsap/picsap.png',
         tags: ['JavaScript', 'Canvas API', 'Web App'],
-        link: 'https://www.picsap.com',
+        link: 'https://picsap.tunaworks.site',
         platform: 'web',
     },
     {
