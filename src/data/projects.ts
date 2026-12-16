@@ -57,7 +57,7 @@ export const sites: Project[] = [
         description: 'Want to improve your vocabulary? Write words with their meanings and save them to review anytime. Perfect for language learners!',
         image: '/images/Wordwise/wordwiseLogo.png',
         tags: ['JavaScript', 'HTML/CSS', 'Mobile Web'],
-        link: 'https://wordwise.site',
+        link: 'https://wordwise.tunaworks.site',
         platform: 'web',
     },
     {
