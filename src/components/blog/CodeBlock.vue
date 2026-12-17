@@ -91,7 +91,7 @@ figcaption {
 .n {
   min-width: 20px;
   text-align: right;
-  color: var(--border-strong);
+  color: #7d818a;
   user-select: none;
 }
 .c {

@@ -44,7 +44,7 @@ const TONES = ['#34d399', '#22c55e', '#fbbf24', '#fb7185', '#60a5fa']
       <Rich :text="b.text!" />
     </h2>
     <h3 v-else-if="b.t === 'h3'"><Rich :text="b.text!" /></h3>
-    <h4 v-else-if="b.t === 'h4'"><Rich :text="b.text!" /></h4>
+    <h3 v-else-if="b.t === 'h4'" class="minor"><Rich :text="b.text!" /></h3>
     <p v-else-if="b.t === 'p'"><Rich :text="b.text!" /></p>
     <p v-else-if="b.t === 'small'" class="small"><Rich :text="b.text!" /></p>
 

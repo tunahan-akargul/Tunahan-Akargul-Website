@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory, START_LOCATION, type RouteRecordRaw } from 'vue-router'
+import { ensurePost } from './data/postStore'
 import { keyOf, langOf, pathFor, type Lang } from './i18n'
 import seo from './seo.json'
 import HomeView from './views/HomeView.vue'
@@ -55,6 +56,12 @@ router.beforeEach((to, from) => {
   const saved = remembered()
   const wantsTurkish = saved ? saved === 'tr' : (navigator.language || '').toLowerCase().startsWith('tr')
   if (wantsTurkish) return { path: '/tr/', replace: true }
+})
+
+// a blog post is loaded before its page opens, so it never pops in after the first paint
+router.beforeResolve(async (to) => {
+  const key = (to.meta as { key?: string }).key
+  if (key?.startsWith('/blog/')) await ensurePost(key.split('/').pop()!, langOf(to.path))
 })
 
 router.afterEach((to) => {

@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { computed, ref, watchEffect } from 'vue'
+import { computed } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import Icon from '../components/Icon.vue'
-import PostBlocks, { type Block } from '../components/blog/PostBlocks.vue'
+import PostBlocks from '../components/blog/PostBlocks.vue'
 import { posts } from '../data/posts'
+import { getPost } from '../data/postStore'
 import { useI18n } from '../i18n'
 
 const route = useRoute()
@@ -12,14 +13,7 @@ const { t, lang, path } = useI18n()
 const slug = computed(() => String(route.meta.key).split('/').pop()!)
 const meta = computed(() => posts.find((p) => p.slug === slug.value)!)
 
-// one chunk per post and language, loaded when the page opens
-const loaders = import.meta.glob<{ blocks: Block[] }>('../data/posts/*.json', { import: 'default' })
-const blocks = ref<Block[]>([])
-watchEffect(async () => {
-  const load = loaders[`../data/posts/${slug.value}.${lang.value}.json`]
-  const data = await load?.()
-  blocks.value = data?.blocks ?? []
-})
+const blocks = computed(() => getPost(slug.value, lang.value))
 </script>
 
 <template>
@@ -124,7 +118,7 @@ h1 {
   font-weight: 600;
   letter-spacing: -0.02em;
 }
-.prose :deep(h4) {
+.prose :deep(h3.minor) {
   margin: 22px 0 8px;
   font-size: 15px;
   font-weight: 600;
@@ -145,9 +139,12 @@ h1 {
 }
 .prose :deep(a) {
   color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  text-underline-offset: 3px;
 }
 .prose :deep(a:hover) {
-  text-decoration: underline;
+  text-decoration-color: currentcolor;
 }
 .prose :deep(code) {
   font-family: var(--font-mono);
@@ -569,7 +566,7 @@ h1 {
 .prose :deep(.acc-body) {
   padding: 2px 20px 18px;
 }
-.prose :deep(.acc-body h4:first-child) {
+.prose :deep(.acc-body h3.minor:first-child) {
   margin-top: 6px;
 }
 .prose :deep(.acc-body p) {
@@ -618,6 +615,7 @@ h1 {
   border-radius: 6px;
 }
 .prose :deep(.btn) {
+  text-decoration: none;
   display: inline-flex;
   align-items: center;
   gap: 8px;
