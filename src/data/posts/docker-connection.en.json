@@ -1,0 +1,174 @@
+{
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "First, let's learn what Docker is"
+    },
+    {
+      "t": "p",
+      "text": "Before we dive into commands and setups, it's important to understand what Docker actually is. Docker is a platform that helps developers package applications and their dependencies into a container—a lightweight, portable unit that can run consistently on any system. This means no more \"it works on my machine\" problems. Whether you're working on a small project or deploying something at scale, Docker gives you a cleaner, more reliable way to build, ship, and run your software."
+    },
+    {
+      "t": "p",
+      "text": "**For example:** You have a software company and you hired an employee. You have to set up the project on their computer. This can cause problems. Setting up projects isn't always easy, leading to wasted time and money. But there's Docker! Now you can start the project with one click."
+    },
+    {
+      "t": "h2",
+      "text": "Let's connect your project to Docker"
+    },
+    {
+      "t": "p",
+      "text": "Now that we know what Docker is, let's use it. We'll start by creating a Dockerfile to define how our app should run. Then, we'll build an image and run it as a container. Step by step, you'll see how easy it is to make your project portable and consistent across different environments."
+    },
+    {
+      "t": "h2",
+      "text": "Process steps"
+    },
+    {
+      "t": "h3",
+      "text": "1) Create a Dockerfile"
+    },
+    {
+      "t": "p",
+      "text": "In your project's root directory, create a file named `Dockerfile` (no extension). This will contain the instructions for building your Docker image."
+    },
+    {
+      "t": "h3",
+      "text": "2) Write Dockerfile instructions"
+    },
+    {
+      "t": "p",
+      "text": "Inside the file, add basic instructions. For example, for a Node.js app:"
+    },
+    {
+      "t": "code",
+      "file": "Dockerfile",
+      "lines": [
+        ["FROM node:18", "Uses the official Node.js version 18 image as the base environment."],
+        ["WORKDIR /app", "Sets the working directory inside the container to /app."],
+        ["COPY . .", "Copies everything from your project folder into the container's /app directory."],
+        ["RUN npm install", "Installs all project dependencies inside the container."],
+        ["CMD [\"npm\", \"start\"]", "Runs npm start when the container starts—this launches your app."]
+      ],
+      "hint": true
+    },
+    {
+      "t": "h3",
+      "text": "3) Build the Docker image"
+    },
+    {
+      "t": "p",
+      "text": "Open your terminal, navigate to your project folder, and run:"
+    },
+    {
+      "t": "code",
+      "file": "Terminal",
+      "lines": [["docker build -t my-app .", "Builds the Docker Image with the build context."]],
+      "hint": false
+    },
+    {
+      "t": "h3",
+      "text": "4) Run the Docker container"
+    },
+    {
+      "t": "p",
+      "text": "After building, you can run the container with:"
+    },
+    {
+      "t": "code",
+      "file": "Terminal",
+      "lines": [["docker run -p 3000:3000 my-app", "Runs the Docker Container."]],
+      "hint": false
+    },
+    {
+      "t": "small",
+      "text": "(Replace 3000 with your app's port if it's different.)"
+    },
+    {
+      "t": "h3",
+      "text": "5) Test your app"
+    },
+    {
+      "t": "p",
+      "text": "Visit [http://localhost:3000](http://localhost:3000) in your browser. If everything went well, your app should be running inside Docker!"
+    },
+    {
+      "t": "h2",
+      "text": "What is Docker Compose? (optional)",
+      "hr": true
+    },
+    {
+      "t": "p",
+      "text": "Docker Compose is a tool that lets you manage multi-container Docker applications with ease. Instead of starting each container manually with long docker run commands, you define all your services (like backend, frontend, and database) in a simple docker-compose.yml file. With one command—docker compose up—you can start everything at once. It's especially useful in development, where multiple services need to run together seamlessly."
+    },
+    {
+      "t": "h3",
+      "text": "Docker Compose steps"
+    },
+    {
+      "t": "h3",
+      "text": "1) Create a docker-compose.yml file"
+    },
+    {
+      "t": "p",
+      "text": "In your project root, create a file named `docker-compose.yml`."
+    },
+    {
+      "t": "h3",
+      "text": "2) Define services"
+    },
+    {
+      "t": "p",
+      "text": "Inside the file, define your app and other services:"
+    },
+    {
+      "t": "code",
+      "file": "docker-compose.yml",
+      "lines": [
+        ["version: \"3\"", "Specifies the Docker Compose file format version."],
+        ["services:", "Starts the definition of services (containers) to run."],
+        ["  app:", "Names the service \"app\" (you can choose any name)."],
+        ["    build: .", "Tells Docker to build the image from the current directory."],
+        ["    ports:", "Maps ports between host and container."],
+        ["      - \"3000:3000\"", "Maps port 3000 of your machine to port 3000 in the container."]
+      ],
+      "hint": true
+    },
+    {
+      "t": "h3",
+      "text": "3) Build and start services"
+    },
+    {
+      "t": "p",
+      "text": "Run this in your terminal:"
+    },
+    {
+      "t": "code",
+      "file": "Terminal",
+      "lines": [["docker compose up --build", "Builds and starts the services defined in docker-compose.yml."]],
+      "hint": false
+    },
+    {
+      "t": "h3",
+      "text": "4) Verify it's working"
+    },
+    {
+      "t": "p",
+      "text": "Visit [http://localhost:3000](http://localhost:3000). Your app should be running!"
+    },
+    {
+      "t": "h3",
+      "text": "5) Stop services"
+    },
+    {
+      "t": "p",
+      "text": "When done, shut everything down with:"
+    },
+    {
+      "t": "code",
+      "file": "Terminal",
+      "lines": [["docker compose down", "Stops and removes the containers defined in docker-compose.yml."]],
+      "hint": false
+    }
+  ]
+}

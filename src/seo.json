@@ -1,0 +1,62 @@
+{
+  "en": {
+    "/": {
+      "title": "Tunahan Akargül | Software Engineer & Game Developer",
+      "description": "Tunahan Akargül is a software engineer and game developer building games with Unity and web apps with Vue. About me, blog and contact."
+    },
+    "/about": {
+      "title": "About | Tunahan Akargül",
+      "description": "About Tunahan Akargül: software engineer working at TÜBİTAK, with experience in Unity game development and Vue.js frontend development."
+    },
+    "/blog": {
+      "title": "Blog | Tunahan Akargül",
+      "description": "Short, beginner-friendly guides by Tunahan Akargül on Docker, APIs and prompt engineering."
+    },
+    "/blog/docker-connection": {
+      "title": "How to Connect Your Project to Docker? | Tunahan Akargül",
+      "description": "Learn how to containerize your project with Docker: a Dockerfile, an image, a container and Docker Compose, step by step."
+    },
+    "/blog/api-integration": {
+      "title": "What Is an API? | Tunahan Akargül",
+      "description": "A beginner-friendly guide to APIs, explained with a restaurant analogy, a real login example and the words you need to know."
+    },
+    "/blog/prompt-engineering": {
+      "title": "Prompt Engineering | Tunahan Akargül",
+      "description": "Get better results from AI with clearer instructions, context, constraints and evaluation, with bad vs good prompt examples."
+    },
+    "/contact": {
+      "title": "Contact | Tunahan Akargül",
+      "description": "Get in touch with Tunahan Akargül for collaborations, questions or opportunities."
+    }
+  },
+  "tr": {
+    "/": {
+      "title": "Tunahan Akargül | Yazılım Mühendisi ve Oyun Geliştirici",
+      "description": "Tunahan Akargül, Unity ile oyun ve Vue ile web uygulamaları geliştiren bir yazılım mühendisi. Hakkımda, blog ve iletişim."
+    },
+    "/about": {
+      "title": "Hakkımda | Tunahan Akargül",
+      "description": "Tunahan Akargül hakkında: TÜBİTAK'ta çalışan, Unity oyun geliştirme ve Vue.js ön yüz geliştirme deneyimi olan yazılım mühendisi."
+    },
+    "/blog": {
+      "title": "Blog | Tunahan Akargül",
+      "description": "Tunahan Akargül'den Docker, API ve prompt mühendisliği üzerine kısa ve başlangıç dostu rehberler."
+    },
+    "/blog/docker-connection": {
+      "title": "Projenizi Docker'a Nasıl Bağlarsınız? | Tunahan Akargül",
+      "description": "Projenizi Docker ile nasıl paketlersiniz: Dockerfile, image, container ve Docker Compose adım adım."
+    },
+    "/blog/api-integration": {
+      "title": "API Nedir? | Tunahan Akargül",
+      "description": "Restoran benzetmesi, gerçek bir giriş örneği ve bilmeniz gereken terimlerle başlangıç dostu API rehberi."
+    },
+    "/blog/prompt-engineering": {
+      "title": "Prompt Mühendisliği | Tunahan Akargül",
+      "description": "Daha net talimat, bağlam, kısıt ve değerlendirmeyle yapay zekâdan daha iyi sonuç alın: kötü ve iyi prompt örnekleriyle."
+    },
+    "/contact": {
+      "title": "İletişim | Tunahan Akargül",
+      "description": "İş birliği, sorular veya fırsatlar için Tunahan Akargül ile iletişime geçin."
+    }
+  }
+}

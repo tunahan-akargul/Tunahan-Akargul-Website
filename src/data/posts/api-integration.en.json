@@ -1,0 +1,210 @@
+{
+  "blocks": [
+    {
+      "t": "p",
+      "text": "An **API (Application Programming Interface)** is a set of rules and endpoints that lets two pieces of software talk to each other in a predictable way."
+    },
+    {
+      "t": "callout",
+      "title": "Think of it like a restaurant menu:",
+      "items": [
+        "**You (client app)** choose something from the menu — let's choose *'lahmacun'* (an API endpoint).",
+        "**The waiter (API)** takes your request (lahmacun) to the kitchen (server/service).",
+        "**The kitchen (backend)** prepares the result (lahmacun) — data or an action.",
+        "**The waiter returns the response** to you (usually JSON). You can eat the lahmacun — Enjoy!"
+      ],
+      "tone": "primary",
+      "icon": "utensils"
+    },
+    {
+      "t": "h2",
+      "text": "What does an API do?"
+    },
+    {
+      "t": "p",
+      "text": "APIs mainly do 3 things:"
+    },
+    {
+      "t": "cards",
+      "items": [
+        {
+          "title": "Expose data safely",
+          "text": "Example: \"Give me the list of products.\" The client doesn't need database access. It just calls the API."
+        },
+        {
+          "title": "Let systems perform actions",
+          "text": "Example: \"Create an order\", \"Send a message\", \"Charge a credit card\"."
+        },
+        {
+          "title": "Standardize communication",
+          "text": "Different apps can integrate without knowing each other's internal code."
+        }
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Why do we need APIs?",
+      "hr": true
+    },
+    {
+      "t": "cards",
+      "items": [
+        {
+          "title": "Separation of responsibilities",
+          "text": "Frontend (web/mobile) focuses on UI; backend focuses on business logic and data. They connect via API."
+        },
+        {
+          "title": "Reuse",
+          "text": "One backend API can serve:",
+          "chips": ["iOS app", "Android app", "Web app", "Admin panel", "Partner integrations"]
+        },
+        {
+          "title": "Integration between companies",
+          "text": "Payment providers, shipping, maps, SMS/email services — almost always done via APIs."
+        },
+        {
+          "title": "Security + control",
+          "text": "Instead of exposing your database, you expose only allowed operations:",
+          "chips": ["authentication", "permission checks", "rate limiting", "logging/auditing"]
+        }
+      ],
+      "cols": 2,
+      "rows": true
+    },
+    {
+      "t": "h2",
+      "text": "A simple real-world example",
+      "hr": true
+    },
+    {
+      "t": "p",
+      "text": "When you log in to an app:"
+    },
+    {
+      "t": "h4",
+      "text": "Request"
+    },
+    {
+      "t": "code",
+      "file": "HTTP Request",
+      "lines": [
+        ["POST /login", "HTTP method and endpoint"],
+        ["Body: { \"email\": \"...\", \"password\": \"...\" }", "Request payload with credentials"]
+      ],
+      "hint": false
+    },
+    {
+      "t": "h4",
+      "text": "Response"
+    },
+    {
+      "t": "code",
+      "file": "JSON Response",
+      "lines": [["{ \"accessToken\": \"eyJhbGci...\" }", "Server returns an access token"]],
+      "hint": false
+    },
+    {
+      "t": "p",
+      "text": "Then every next request sends the token:"
+    },
+    {
+      "t": "code",
+      "file": "Authorization Header",
+      "lines": [["Authorization: Bearer <token>", "Token sent with every authenticated request"]],
+      "hint": false
+    },
+    {
+      "t": "p",
+      "text": "So the API becomes the **\"gatekeeper\"** to the system."
+    },
+    {
+      "t": "callout",
+      "title": "API in one sentence",
+      "text": "An API is a **contract** that defines how software systems request and exchange data or trigger actions — *without exposing internal implementation*.",
+      "tone": "solid",
+      "icon": "bulb",
+      "hr": true
+    },
+    {
+      "t": "h2",
+      "text": "Core words to understand",
+      "hr": true
+    },
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "Endpoint",
+          "text": "A URL that provides a specific function. Examples: `/users`, `/login`, `/products`"
+        },
+        {
+          "term": "Request",
+          "text": "What the client sends — includes **method** (GET, POST, etc.), **headers**, and **body**."
+        },
+        {
+          "term": "Response",
+          "text": "What the server returns — includes **status code** and **body** (usually JSON)."
+        },
+        {
+          "term": "HTTP status codes",
+          "table": {
+            "head": ["Code", "Meaning"],
+            "rows": [
+              ["200", "OK"],
+              ["201", "Created"],
+              ["400", "Bad Request"],
+              ["401", "Unauthorized"],
+              ["403", "Forbidden"],
+              ["404", "Not Found"],
+              ["500", "Server Error"]
+            ]
+          }
+        },
+        {
+          "term": "Authentication vs authorization",
+          "text": "**AuthN (Authentication):** \"Who are you?\" **AuthZ (Authorization):** \"What can you do?\""
+        }
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "API integration can be hard",
+      "hr": true,
+      "icon": "alert",
+      "tone": "warning"
+    },
+    {
+      "t": "p",
+      "text": "Most integration pain comes from everything *around* the request:"
+    },
+    {
+      "t": "list",
+      "items": [
+        "**Authentication** — API keys, OAuth, token refresh",
+        "**Schema mapping** — between different request/response formats",
+        "**Reliability concerns** — retries, timeouts, idempotency",
+        "**Rate limits & performance** — 429s, caching, batching",
+        "**Observability** — logging, tracing, audit trails"
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "A tool can help",
+      "hr": true,
+      "icon": "tools",
+      "tone": "success"
+    },
+    {
+      "t": "p",
+      "text": "If you don't want to build all the \"integration glue\" from scratch every time, you can use an API integration tool."
+    },
+    {
+      "t": "promo",
+      "logo": "/images/ApiMeet/apimeetLogo.png",
+      "title": "ApiMeet",
+      "text": "For example, ApiMeet — a product I've worked on — is one option that helps you connect APIs and manage mappings and flows in a more structured way. It takes care of the repetitive integration work so you can focus on building your application.",
+      "button": "Visit ApiMeet",
+      "url": "https://apimeet.com"
+    }
+  ]
+}

@@ -1,0 +1,452 @@
+{
+  "blocks": [
+    {
+      "t": "callout",
+      "title": "Prompt mühendisliği nedir?",
+      "paras": [
+        "Prompt mühendisliği, yapay zekâya daha net **talimat**, **bağlam**, **kısıt** ve **değerlendirme** vererek daha iyi sonuç alma becerisidir; böylece model ilk seferde (ya da daha az denemede) doğru şeyi yapar.",
+        "Bu, \"sihirli cümleler\" bulmaktan çok *iyi API tasarımı + iyi iletişim* gibidir: girdileri, çıktıları, uç durumları ve kalite kontrollerini tanımlarsınız."
+      ],
+      "tone": "primary",
+      "icon": "headbulb"
+    },
+    {
+      "t": "h2",
+      "text": "Neden öğrenmemiz gerekiyor?",
+      "hr": true,
+      "icon": "school",
+      "tone": "warning"
+    },
+    {
+      "t": "p",
+      "text": "Çünkü yapay zekâ güçlüdür ama aklınızı okuyamaz."
+    },
+    {
+      "t": "compare",
+      "bad": {
+        "title": "İyi prompt olmadan",
+        "items": ["Genel geçer cevaplar", "Kaçırılan kısıtlar", "Yanlış varsayımlar"]
+      },
+      "good": {
+        "title": "İyi prompt ile",
+        "items": ["Kullanılabilir kod ve şartnameler", "Doğru e-postalar ve planlar", "Kontrol listeleri ve test senaryoları"]
+      }
+    },
+    {
+      "t": "callout",
+      "text": "**Zaman kazandırır ve hataları azaltır**; özellikle profesyonel ortamlarda (mühendislik, iş, araştırma). Bu, yeni \"iyi arama yapma\" becerisi gibidir, ama yalnızca bilgiye ulaşmak için değil, düşünme ve üretme için.",
+      "tone": "info"
+    },
+    {
+      "t": "h2",
+      "text": "Gerçek örnekler: kötü ve iyi prompt'lar",
+      "hr": true,
+      "icon": "compare",
+      "tone": "purple"
+    },
+    {
+      "t": "p",
+      "text": "Farkı iş başında görelim. Prompt yapısındaki küçük bir değişikliğin sonucu nasıl dramatik biçimde iyileştirdiğini gösteren 2 gerçek senaryo:"
+    },
+    {
+      "t": "example",
+      "n": 1,
+      "title": "\"Jira görev değişikliklerini özetle\"",
+      "badLabel": "Kötü prompt",
+      "bad": "\"Jira görevlerinin iki sürümüne bak ve nelerin değiştiğini listele.\"",
+      "whyLabel": "Neden kötü:",
+      "why": ["Girdi tanımlanmamış (iki sürüm nerede?)", "Biçim belirtilmemiş", "Kural yok (\"değişti\" ne demek?)", "Çıktı belirsiz olur"],
+      "goodLabel": "İyi prompt",
+      "file": "Yapılandırılmış Prompt",
+      "lines": [
+        ["Bu Jira görev metninin A ve B sürümlerini karşılaştır."],
+        [""],
+        ["Amaç:", "Net hedef"],
+        ["- Yoruma yapıştırabileceğim bir değişiklik günlüğü üret."],
+        [""],
+        ["Girdi:", "İki sürümü de ver"],
+        ["- A sürümü: (yapıştır)"],
+        ["- B sürümü: (yapıştır)"],
+        [""],
+        ["Kurallar:", "Net kısıtlar"],
+        ["- Sadece farkları listele (değişmeyen kısımları özetleme)."],
+        ["- Şunlara göre grupla: Başlık, Açıklama, Kabul Kriterleri,"],
+        ["  API/Sözleşmeler, Bağımlılıklar, Notlar."],
+        ["- Bir bölüm yalnızca bir sürümde varsa Eklendi/Kaldırıldı olarak işaretle."],
+        ["- Değişen ifadeleri aynen alıntıla (her biri en fazla 1 cümle)."],
+        [""],
+        ["Çıktı:", "Biçimi belirt"],
+        ["- Kopyala-yapıştır hazır Markdown maddeleri."]
+      ]
+    },
+    {
+      "t": "example",
+      "n": 2,
+      "title": "\"Koddaki hatayı düzelt\"",
+      "badLabel": "Kötü prompt",
+      "bad": "\"Unity hatamı düzelt.\"",
+      "whyLabel": "Neden kötü:",
+      "why": ["Hata metni verilmemiş", "Kod bağlamı yok", "Beklenen davranış yok", "Yapay zekâ rastgele tahmin eder"],
+      "goodLabel": "İyi prompt",
+      "file": "Yapılandırılmış Prompt",
+      "lines": [
+        ["Bu Unity C# derleme/çalışma zamanı sorununu çözmeme yardım et."],
+        [""],
+        ["Hata:", "Tam hata mesajı"],
+        ["- (tam hata mesajını yapıştır)"],
+        [""],
+        ["Kod bağlamı:", "İlgili kod"],
+        ["- Dosya: PersonsWalkingScript.cs satır 30–60: (yapıştır)"],
+        ["- TakeScript.cs ilgili alanlar/metotlar: (yapıştır)"],
+        [""],
+        ["Beklenen davranış:", "Ne olmalı"],
+        ["- Ne olması gerektiğini anlat."],
+        [""],
+        ["Kısıtlar:", "Çıktı gereksinimleri"],
+        ["- Değişiklikleri minimumda tut."],
+        ["- Kök nedeni 3–6 maddede açıkla."],
+        ["- Tam kod yamasını ver (önce/sonra ya da diff)."]
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Bunu kolayca nasıl öğreniriz?",
+      "hr": true,
+      "icon": "rocket",
+      "tone": "success"
+    },
+    {
+      "t": "p",
+      "text": "En hızlı yol, prompt yazmayı küçük bir mühendislik döngüsü gibi görmektir:"
+    },
+    {
+      "t": "steps",
+      "items": [
+        {
+          "title": "Hedefi belirt",
+          "text": "\"Z kısıtlarıyla Y kitlesi için X istiyorum.\""
+        },
+        {
+          "title": "Bağlam ver",
+          "text": "Arka plan bilgisi, tanımlar, örnekler, daha önce denedikleriniz."
+        },
+        {
+          "title": "Çıktı biçimini belirt",
+          "text": "Markdown, JSON, tablo, adımlar, kod, kontrol listesi vb."
+        },
+        {
+          "title": "Kısıtlar + kalite çıtası ekle",
+          "text": "\"Varsayım yok,\" \"kaynak göster,\" \"madde işaretleri kullan,\" \"jargondan kaçın.\""
+        },
+        {
+          "title": "Geri bildirimle tekrarla",
+          "text": "Neyin yanlış olduğunu söyle (\"çok uzun,\" \"uç durumları kaçırdı\"), sonra iyileştir."
+        }
+      ]
+    },
+    {
+      "t": "callout",
+      "text": "Bunu gerçek işlerinizde (iş + günlük hayat) tekrar tekrar yaparsanız prompt mühendisliğini doğal olarak öğrenirsiniz.",
+      "tone": "success"
+    },
+    {
+      "t": "h2",
+      "text": "Yapay zekâyı kullanmanın anahtarı nedir?",
+      "hr": true,
+      "icon": "key",
+      "tone": "primary"
+    },
+    {
+      "t": "callout",
+      "tone": "solid",
+      "text": "Anahtar şu: yapay zekâyı **çok hızlı bir junior takım arkadaşı** gibi görün:",
+      "items": [
+        "Hızlıca taslak çıkarabilir, seçenekleri araştırabilir, özetleyebilir, refactor edebilir, alternatif üretebilir",
+        "Ama yön, sınır ve gözden geçirme ister",
+        "Sizin değeriniz şu olur: doğru soruları sormak + kaliteyi değerlendirmek + gerçek işe entegre etmek"
+      ],
+      "icons": ["bolt", "signpost", "star"]
+    },
+    {
+      "t": "callout",
+      "tone": "warning",
+      "title": "En iyi yapay zekâ kullanıcıları \"sihirli prompt\"ları bilenler değildir",
+      "icon": "trophy",
+      "text": "Onlar şunları yapanlardır: **hedefleri netleştirir**, **iyi bağlam sağlar**, **yapılandırılmış çıktı ister** ve **sonuçları doğrular**."
+    },
+    {
+      "t": "h2",
+      "text": "Yapay zekâyı daha iyi kullanmak için ne yapmalıyız?",
+      "hr": true,
+      "icon": "trend",
+      "tone": "info"
+    },
+    {
+      "t": "row",
+      "items": [
+        {
+          "t": "panel",
+          "n": 1,
+          "title": "Girdilerde daha iyi olun",
+          "blocks": [
+            {
+              "t": "list",
+              "items": [
+                "\"İyi\"nin neye benzediğine dair örnekler verin (1–3 örnek)",
+                "Kısıtlar belirtin (süre, ton, teknoloji, hedef kitle)",
+                "\"Bitti\" tanımını paylaşın"
+              ],
+              "icons": ["check", "check", "check"],
+              "tone": "primary"
+            }
+          ]
+        },
+        {
+          "t": "panel",
+          "n": 2,
+          "title": "Süreçte daha iyi olun",
+          "blocks": [
+            {
+              "t": "p",
+              "text": "Yapay zekâyı aşamalarla kullanın:"
+            },
+            {
+              "t": "chips",
+              "items": ["beyin fırtınası", "→ seç", "→ taslak", "→ eleştir", "→ iyileştir"]
+            },
+            {
+              "t": "p",
+              "text": "Kendini kontrol etmesini isteyin:"
+            },
+            {
+              "t": "chips",
+              "items": ["\"Varsayımları listele\"", "\"Uç durumları bul\"", "\"Test öner\""]
+            }
+          ]
+        },
+        {
+          "t": "panel",
+          "n": 3,
+          "title": "Doğrulamada daha iyi olun",
+          "blocks": [
+            {
+              "t": "list",
+              "items": [
+                "**Bilgiler:** kaynak isteyin ve çapraz kontrol edin",
+                "**Kod:** test isteyin, çalıştırın, gözden geçirin",
+                "**Yazı:** ton alternatifleri isteyin ve sıkılaştırın"
+              ],
+              "icons": ["search", "code", "pencil"],
+              "tone": "warning"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Yol haritası: yapay zekâyı daha iyi kullanmak + prompt mühendisliği öğrenmek",
+      "hr": true,
+      "icon": "map",
+      "tone": "secondary"
+    },
+    {
+      "t": "phases",
+      "items": [
+        {
+          "badge": "Aşama 1",
+          "title": "1–3. günler: Temeller (hızlı kazanımlar)",
+          "blocks": [
+            {
+              "t": "h4",
+              "text": "\"Prompt iskeletini\" öğrenin:"
+            },
+            {
+              "t": "list",
+              "items": [
+                "**Rol:** \"Sen kıdemli bir X'sin\"",
+                "**Amaç:** \"Y'yi yap\"",
+                "**Bağlam:** \"İşte arka plan\"",
+                "**Kısıtlar:** \"Şu kurallara uy\"",
+                "**Çıktı:** \"Bu biçimde döndür\"",
+                "**Kalite:** \"Uç durumları + kontrol listesini ekle\""
+              ]
+            },
+            {
+              "t": "h4",
+              "text": "Pratik alıştırmalar (günde 15 dk):"
+            },
+            {
+              "t": "list",
+              "items": [
+                "Dağınık bir isteği yapılandırılmış bir prompt'a çevirin",
+                "Çıktıyı iki biçimde isteyin (tablo + madde madde plan)",
+                "Yapay zekâdan size 3 soru sormasını isteyin, cevaplamazsanız varsayımlarla ilerlesin"
+              ]
+            }
+          ]
+        },
+        {
+          "badge": "Aşama 2",
+          "title": "4–10. günler: Önemli prompt kalıpları",
+          "blocks": [
+            {
+              "t": "p",
+              "text": "8 kalıbı öğrenin ve her birini gerçek bir işte deneyin:"
+            },
+            {
+              "t": "olist",
+              "items": [
+                "Rol + hedef kitle",
+                "Few-shot örnekler (1–2 girdi/çıktı)",
+                "Kısıtlar (\"mevcut anahtarları değiştirme\")",
+                "Yapılandırılmış çıktı (JSON / başlıklar)",
+                "Parçalara ayırma (\"önce planla, sonra uygula\")",
+                "Eleştir + düzelt",
+                "Uç durumlar + testler",
+                "Ölçüt bazlı değerlendirme (netlik için 1–5...)"
+              ]
+            }
+          ]
+        },
+        {
+          "badge": "Aşama 3",
+          "title": "2–3. haftalar: Kişisel \"yapay zekâ iş akışı\" kurun",
+          "blocks": [
+            {
+              "t": "p",
+              "text": "En sık yaptığınız işler için yeniden kullanılabilir 3 prompt şablonu oluşturun:"
+            },
+            {
+              "t": "chips",
+              "items": [
+                "Şablon A: Kod / mimari incelemesi",
+                "Şablon B: Yazı (e-posta/blog)",
+                "Şablon C: Planlama (yol haritası / parçalama)"
+              ]
+            },
+            {
+              "t": "callout",
+              "text": "**Alışkanlık edinin:** \"Yapay zekâ ilk taslak → ben inceleyim → yapay zekâ iyileştirsin → ben son halini vereyim.\"",
+              "tone": "info"
+            }
+          ]
+        },
+        {
+          "badge": "Aşama 4",
+          "title": "4. hafta ve sonrası: İleri kullanım (profesyonellerin yaptığı)",
+          "blocks": [
+            {
+              "t": "h4",
+              "text": "Bir prompt kütüphanesi oluşturun:"
+            },
+            {
+              "t": "p",
+              "text": "En iyi prompt'larınızın olduğu bir Notion/Markdown deposu"
+            },
+            {
+              "t": "h4",
+              "text": "Kontrol listeleri ekleyin:"
+            },
+            {
+              "t": "chips",
+              "items": ["\"Hangi varsayımlar?\"", "\"Ne yanlış olabilir?\"", "\"Alternatifler neler?\""]
+            },
+            {
+              "t": "h4",
+              "text": "Yapay zekâyı şunlar için kullanın:"
+            },
+            {
+              "t": "chips",
+              "items": ["test üretimi", "refactoring", "dokümantasyon", "toplantı özetleme", "şartname yazımı"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Hazır prompt paketi (kopyala/yapıştır)",
+      "hr": true,
+      "icon": "copy",
+      "tone": "purple"
+    },
+    {
+      "t": "h3",
+      "text": "1) Genel amaçlı \"doğru yap\" prompt'u"
+    },
+    {
+      "t": "code",
+      "file": "Prompt Şablonu",
+      "lines": [
+        ["Sen kıdemli bir [ROL]'sün.", "Uzmanlığı tanımla"],
+        [""],
+        ["Amaç:", "İhtiyacın ne"],
+        ["- [KİTLE/KULLANIM DURUMU] için [SONUÇ] istiyorum."],
+        [""],
+        ["Bağlam:", "Arka plan bilgisi"],
+        ["- [ARKA PLAN]"],
+        ["- Girdiler: [VERİ / BAĞLANTI / METİN]"],
+        [""],
+        ["Kısıtlar:", "Uyulacak kurallar"],
+        ["- Yapmalı: [KURALLAR]"],
+        ["- Yapmamalı: [KURALLAR]"],
+        [""],
+        ["Çıktı biçimi:", "Cevabın yapısı"],
+        ["- Şöyle döndür:"],
+        ["  1) Kısa bir özet"],
+        ["  2) [BİÇİM] içinde nihai çıktı"],
+        ["  3) Kaliteyi doğrulamak için kullanabileceğim bir kontrol listesi"],
+        [""],
+        ["Kalite:", "Kapsamlılığı sağla"],
+        ["- Varsayımları listele."],
+        ["- Uç durumları ekle."],
+        ["- Bilinmeyen bir şey varsa en fazla 3 soru sor;"],
+        ["  aksi halde makul varsayımlarla devam et."]
+      ],
+      "hint": false
+    },
+    {
+      "t": "h3",
+      "text": "2) \"Eleştir sonra iyileştir\" prompt'u"
+    },
+    {
+      "t": "code",
+      "file": "Prompt Şablonu",
+      "lines": [
+        ["İşte taslağım:", "İçeriğinizi aşağıya yapıştırın"],
+        ["[YAPIŞTIR]"],
+        [""],
+        ["Görev:", "Onunla ne yapılacak"],
+        ["1) Netlik, doğruluk ve bütünlük açısından eleştir."],
+        ["2) Daha iyi bir sürümünü yaz."],
+        ["3) Farklı tonlarda 3 alternatif sürüm ver"],
+        ["   (resmi, samimi, çok kısa)."]
+      ],
+      "hint": false
+    },
+    {
+      "t": "h3",
+      "text": "3) \"Bunu şartnameye çevir\" prompt'u"
+    },
+    {
+      "t": "code",
+      "file": "Prompt Şablonu",
+      "lines": [
+        ["Aşağıdakini net bir teknik şartnameye dönüştür.", "Ana talimat"],
+        [""],
+        ["Şunları ekle:", "Gerekli bölümler"],
+        ["- Genel bakış"],
+        ["- Gereksinimler (işlevsel + işlevsel olmayan)"],
+        ["- API/sözleşmeler (ilgiliyse)"],
+        ["- Uç durumlar"],
+        ["- Kabul kriterleri"],
+        ["- Test senaryoları"],
+        [""],
+        ["Girdi:", "İçeriği aşağıya yapıştırın"],
+        ["[YAPIŞTIR]"]
+      ],
+      "hint": false
+    }
+  ]
+}

@@ -1,28 +1,80 @@
 <!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tunahan Akargül | Software Engineer & Game Developer</title>
+    <meta
+      name="description"
+      content="Tunahan Akargül is a software engineer and game developer building games with Unity and web apps with Vue. About me, blog and contact."
+    />
+    <meta name="author" content="Tunahan Akargül" />
+    <meta name="theme-color" content="#07080a" />
+    <link rel="canonical" href="https://www.tunahanakargul.site/" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="/node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2"
+    />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description"
-    content="Tunahan Akargül - Software Engineer & Game Developer. Explore my portfolio of mobile games, websites, and creative projects." />
-  <meta name="author" content="Tunahan Akargül" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Tunahan Akargül" />
+    <meta property="og:url" content="https://www.tunahanakargul.site/" />
+    <meta property="og:title" content="Tunahan Akargül | Software Engineer & Game Developer" />
+    <meta
+      property="og:description"
+      content="Tunahan Akargül is a software engineer and game developer building games with Unity and web apps with Vue. About me, blog and contact."
+    />
+    <meta property="og:image" content="https://www.tunahanakargul.site/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Tunahan Akargül, software engineer and game developer" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://www.tunahanakargul.site/og.jpg" />
 
-  <link rel="icon" type="image/png" href="/logo.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://www.tunahanakargul.site/#site",
+            "url": "https://www.tunahanakargul.site/",
+            "name": "Tunahan Akargül",
+            "inLanguage": "en",
+            "publisher": { "@id": "https://www.tunahanakargul.site/#person" }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://www.tunahanakargul.site/#person",
+            "name": "Tunahan Akargül",
+            "jobTitle": "Software Engineer & Game Developer",
+            "url": "https://www.tunahanakargul.site/",
+            "image": "https://www.tunahanakargul.site/images/profile.webp",
+            "worksFor": { "@type": "Organization", "name": "TÜBİTAK", "url": "https://www.tubitak.gov.tr/" },
+            "sameAs": ["https://github.com/tunahan-akargul", "https://www.linkedin.com/in/tunahan-akargul/", "https://tunaworks.site"]
+          }
+        ]
+      }
+    </script>
 
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
-    rel="stylesheet">
-
-  <title>Tunahan Akargül - Software Engineer</title>
-</head>
-
-<body>
-  <div id="app"></div>
-  <script type="module" src="/src/main.ts"></script>
-</body>
-
+    <script>
+      // the old site used #/ links (#/about, #/blog/..., #/games, #/sites); send them to the real pages
+      ;(function () {
+        var h = location.hash
+        if (h.indexOf('#/') !== 0) return
+        var p = h.slice(1).replace(/\/+$/, '') || '/'
+        var hub = { '/games': 'https://tunaworks.site/games/', '/sites': 'https://tunaworks.site/websites/' }
+        location.replace(hub[p] || (p === '/' ? '/' : p + '/'))
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
 </html>

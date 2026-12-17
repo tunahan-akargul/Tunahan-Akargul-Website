@@ -1,0 +1,457 @@
+{
+  "blocks": [
+    {
+      "t": "callout",
+      "title": "What is Prompt Engineering?",
+      "paras": [
+        "Prompt engineering is the skill of getting better results from AI by giving it clearer **instructions**, **context**, **constraints**, and **evaluation**—so the model does the right thing the first time (or in fewer iterations).",
+        "It's less \"magic phrasing\" and more like *good API design + good communication*: define inputs, outputs, edge cases, and quality checks."
+      ],
+      "tone": "primary",
+      "icon": "headbulb"
+    },
+    {
+      "t": "h2",
+      "text": "Why do we have to learn it?",
+      "hr": true,
+      "icon": "school",
+      "tone": "warning"
+    },
+    {
+      "t": "p",
+      "text": "Because AI is powerful but not a mind reader."
+    },
+    {
+      "t": "compare",
+      "bad": {
+        "title": "Without good prompts",
+        "items": ["Generic answers", "Missed constraints", "Wrong assumptions"]
+      },
+      "good": {
+        "title": "With good prompts",
+        "items": ["Usable code & specs", "Accurate emails & plans", "Checklists & test cases"]
+      }
+    },
+    {
+      "t": "callout",
+      "text": "**It saves time and reduces mistakes**—especially in professional settings (engineering, business, research). It's basically the new \"how to search well,\" but for reasoning and creation instead of just retrieval.",
+      "tone": "info"
+    },
+    {
+      "t": "h2",
+      "text": "Real-world examples: bad vs good prompts",
+      "hr": true,
+      "icon": "compare",
+      "tone": "purple"
+    },
+    {
+      "t": "p",
+      "text": "Let's see the difference in action. Here are 2 real scenarios showing how a small change in prompt structure leads to dramatically better results."
+    },
+    {
+      "t": "example",
+      "n": 1,
+      "title": "\"Summarize Jira task changes\"",
+      "badLabel": "Bad prompt",
+      "bad": "\"Check both versions of Jira tasks and list what changed.\"",
+      "whyLabel": "Why it's bad:",
+      "why": [
+        "No input definition (where are the two versions?)",
+        "No format specified",
+        "No rules (what counts as \"changed\"?)",
+        "Output will be vague"
+      ],
+      "goodLabel": "Good prompt",
+      "file": "Structured Prompt",
+      "lines": [
+        ["Compare Version A and Version B of this Jira task text."],
+        [""],
+        ["Goal:", "Clear objective"],
+        ["- Produce a change log that I can paste into a comment."],
+        [""],
+        ["Input:", "Provide both versions"],
+        ["- Version A: (paste)"],
+        ["- Version B: (paste)"],
+        [""],
+        ["Rules:", "Clear constraints"],
+        ["- Only list differences (don't summarize unchanged parts)."],
+        ["- Group by: Title, Description, Acceptance Criteria,"],
+        ["  API/Contracts, Dependencies, Notes."],
+        ["- If section exists in one version only, mark Added/Removed."],
+        ["- Quote exact changed phrases (max 1 sentence each)."],
+        [""],
+        ["Output:", "Specify format"],
+        ["- Markdown bullets, copy-paste ready."]
+      ]
+    },
+    {
+      "t": "example",
+      "n": 2,
+      "title": "\"Fix a bug in code\"",
+      "badLabel": "Bad prompt",
+      "bad": "\"Fix my Unity error.\"",
+      "whyLabel": "Why it's bad:",
+      "why": ["No error text provided", "No code context", "No expected behavior", "AI guesses randomly"],
+      "goodLabel": "Good prompt",
+      "file": "Structured Prompt",
+      "lines": [
+        ["Help me debug this Unity C# compile/runtime issue."],
+        [""],
+        ["Error:", "Exact error message"],
+        ["- (paste exact error message)"],
+        [""],
+        ["Code context:", "Relevant code"],
+        ["- File: PersonsWalkingScript.cs lines 30–60: (paste)"],
+        ["- TakeScript.cs relevant fields/methods: (paste)"],
+        [""],
+        ["Expected behavior:", "What should happen"],
+        ["- Describe what should happen."],
+        [""],
+        ["Constraints:", "Output requirements"],
+        ["- Keep changes minimal."],
+        ["- Explain root cause in 3–6 bullets."],
+        ["- Provide exact code patch (before/after or diff)."]
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "How can we learn it easily?",
+      "hr": true,
+      "icon": "rocket",
+      "tone": "success"
+    },
+    {
+      "t": "p",
+      "text": "The fastest way is to treat prompting like a small engineering loop:"
+    },
+    {
+      "t": "steps",
+      "items": [
+        {
+          "title": "State the goal",
+          "text": "\"I want X for Y audience with Z constraints.\""
+        },
+        {
+          "title": "Provide context",
+          "text": "Background info, definitions, examples, what you already tried."
+        },
+        {
+          "title": "Specify the output format",
+          "text": "Markdown, JSON, table, steps, code, checklist, etc."
+        },
+        {
+          "title": "Add constraints + quality bar",
+          "text": "\"No assumptions,\" \"cite sources,\" \"use bullet points,\" \"avoid jargon.\""
+        },
+        {
+          "title": "Iterate with feedback",
+          "text": "Tell it what was wrong (\"too long,\" \"missed edge cases\"), then refine."
+        }
+      ]
+    },
+    {
+      "t": "callout",
+      "text": "If you do this repeatedly for your real tasks (work + life), you learn prompt engineering naturally.",
+      "tone": "success"
+    },
+    {
+      "t": "h2",
+      "text": "What is the key of using AI?",
+      "hr": true,
+      "icon": "key",
+      "tone": "primary"
+    },
+    {
+      "t": "callout",
+      "tone": "solid",
+      "text": "The key is: treat AI like a **very fast junior teammate**:",
+      "items": [
+        "It can draft quickly, explore options, summarize, refactor, generate alternatives",
+        "But it needs direction, boundaries, and review",
+        "Your value becomes: asking the right questions + judging quality + integrating into real work"
+      ],
+      "icons": ["bolt", "signpost", "star"]
+    },
+    {
+      "t": "callout",
+      "tone": "warning",
+      "title": "The best AI users are not the ones who know \"magic prompts\"",
+      "icon": "trophy",
+      "text": "They're the ones who: **clarify goals**, **provide good context**, **demand structured outputs**, and **verify results**."
+    },
+    {
+      "t": "h2",
+      "text": "When we want to use AI better, what do we have to do?",
+      "hr": true,
+      "icon": "trend",
+      "tone": "info"
+    },
+    {
+      "t": "row",
+      "items": [
+        {
+          "t": "panel",
+          "n": 1,
+          "title": "Get better at inputs",
+          "blocks": [
+            {
+              "t": "list",
+              "items": [
+                "Give examples of what \"good\" looks like (1–3 samples)",
+                "Provide constraints (time, tone, tech stack, audience)",
+                "Share the \"definition of done\""
+              ],
+              "icons": ["check", "check", "check"],
+              "tone": "primary"
+            }
+          ]
+        },
+        {
+          "t": "panel",
+          "n": 2,
+          "title": "Get better at process",
+          "blocks": [
+            {
+              "t": "p",
+              "text": "Use AI in stages:"
+            },
+            {
+              "t": "chips",
+              "items": ["brainstorm", "→ choose", "→ draft", "→ critique", "→ improve"]
+            },
+            {
+              "t": "p",
+              "text": "Ask it to self-check:"
+            },
+            {
+              "t": "chips",
+              "items": ["\"List assumptions\"", "\"Find edge cases\"", "\"Propose tests\""]
+            }
+          ]
+        },
+        {
+          "t": "panel",
+          "n": 3,
+          "title": "Get better at verification",
+          "blocks": [
+            {
+              "t": "list",
+              "items": [
+                "**Facts:** request sources and cross-check",
+                "**Code:** request tests, run it, review",
+                "**Writing:** request tone variants and tighten"
+              ],
+              "icons": ["search", "code", "pencil"],
+              "tone": "warning"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Roadmap: using AI better + learning prompt engineering",
+      "hr": true,
+      "icon": "map",
+      "tone": "secondary"
+    },
+    {
+      "t": "phases",
+      "items": [
+        {
+          "badge": "Phase 1",
+          "title": "Days 1–3: Foundations (quick wins)",
+          "blocks": [
+            {
+              "t": "h4",
+              "text": "Learn the \"Prompt Skeleton\":"
+            },
+            {
+              "t": "list",
+              "items": [
+                "**Role:** \"You are a senior X\"",
+                "**Goal:** \"Do Y\"",
+                "**Context:** \"Here's background\"",
+                "**Constraints:** \"Follow these rules\"",
+                "**Output:** \"Return in this format\"",
+                "**Quality:** \"Include edge cases + checklist\""
+              ]
+            },
+            {
+              "t": "h4",
+              "text": "Practice drills (15 min/day):"
+            },
+            {
+              "t": "list",
+              "items": [
+                "Convert a messy request into a structured prompt",
+                "Ask for output in two formats (table + bullet plan)",
+                "Ask AI to ask you 3 questions, then answer using assumptions if unanswered"
+              ]
+            }
+          ]
+        },
+        {
+          "badge": "Phase 2",
+          "title": "Days 4–10: Prompt patterns that matter",
+          "blocks": [
+            {
+              "t": "p",
+              "text": "Learn 8 patterns and practice each one on a real task:"
+            },
+            {
+              "t": "olist",
+              "items": [
+                "Role + audience",
+                "Few-shot examples (1–2 inputs/outputs)",
+                "Constraints (\"don't change existing keys\")",
+                "Structured output (JSON / headings)",
+                "Decomposition (\"plan first, then execute\")",
+                "Critique + revise",
+                "Edge cases + tests",
+                "Rubric-based evaluation (1–5 for clarity...)"
+              ]
+            }
+          ]
+        },
+        {
+          "badge": "Phase 3",
+          "title": "Weeks 2–3: Build a personal \"AI workflow\"",
+          "blocks": [
+            {
+              "t": "p",
+              "text": "Create 3 reusable prompt templates for your most common work:"
+            },
+            {
+              "t": "chips",
+              "items": [
+                "Template A: Code / architecture review",
+                "Template B: Writing (email/blog)",
+                "Template C: Planning (roadmap / breakdown)"
+              ]
+            },
+            {
+              "t": "callout",
+              "text": "**Build a habit:** \"AI first draft → I review → AI refine → I finalize.\"",
+              "tone": "info"
+            }
+          ]
+        },
+        {
+          "badge": "Phase 4",
+          "title": "Weeks 4+: Advanced usage (what pros do)",
+          "blocks": [
+            {
+              "t": "h4",
+              "text": "Build a prompt library:"
+            },
+            {
+              "t": "p",
+              "text": "Notion/Markdown repo with your best prompts"
+            },
+            {
+              "t": "h4",
+              "text": "Add checklists:"
+            },
+            {
+              "t": "chips",
+              "items": ["\"What assumptions?\"", "\"What could be wrong?\"", "\"What are alternatives?\""]
+            },
+            {
+              "t": "h4",
+              "text": "Use AI for:"
+            },
+            {
+              "t": "chips",
+              "items": ["test generation", "refactoring", "documentation", "summarizing meetings", "spec writing"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Ready-to-use prompt pack (copy/paste)",
+      "hr": true,
+      "icon": "copy",
+      "tone": "purple"
+    },
+    {
+      "t": "h3",
+      "text": "1) General purpose \"do it right\" prompt"
+    },
+    {
+      "t": "code",
+      "file": "Prompt Template",
+      "lines": [
+        ["You are a senior [ROLE].", "Define the expertise"],
+        [""],
+        ["Goal:", "What you need"],
+        ["- I need [RESULT] for [AUDIENCE/USE CASE]."],
+        [""],
+        ["Context:", "Background information"],
+        ["- [BACKGROUND]"],
+        ["- Inputs: [DATA / LINKS / TEXT]"],
+        [""],
+        ["Constraints:", "Rules to follow"],
+        ["- Must: [RULES]"],
+        ["- Must NOT: [RULES]"],
+        [""],
+        ["Output format:", "How to structure response"],
+        ["- Return as:"],
+        ["  1) A short summary"],
+        ["  2) The final output in [FORMAT]"],
+        ["  3) A checklist I can use to validate quality"],
+        [""],
+        ["Quality:", "Ensure thoroughness"],
+        ["- List assumptions."],
+        ["- Include edge cases."],
+        ["- If something is unknown, ask up to 3 questions;"],
+        ["  otherwise proceed with reasonable assumptions."]
+      ],
+      "hint": false
+    },
+    {
+      "t": "h3",
+      "text": "2) \"Critique then improve\" prompt"
+    },
+    {
+      "t": "code",
+      "file": "Prompt Template",
+      "lines": [
+        ["Here is my draft:", "Paste your content below"],
+        ["[PASTE]"],
+        [""],
+        ["Task:", "What to do with it"],
+        ["1) Critique it for clarity, correctness, and completeness."],
+        ["2) Rewrite it in a better version."],
+        ["3) Give 3 alternative versions with different tones"],
+        ["   (formal, friendly, very concise)."]
+      ],
+      "hint": false
+    },
+    {
+      "t": "h3",
+      "text": "3) \"Turn this into a spec\" prompt"
+    },
+    {
+      "t": "code",
+      "file": "Prompt Template",
+      "lines": [
+        ["Convert the following into a clear technical specification.", "Main instruction"],
+        [""],
+        ["Include:", "Required sections"],
+        ["- Overview"],
+        ["- Requirements (functional + non-functional)"],
+        ["- API/contracts (if relevant)"],
+        ["- Edge cases"],
+        ["- Acceptance criteria"],
+        ["- Test cases"],
+        [""],
+        ["Input:", "Paste content below"],
+        ["[PASTE]"]
+      ],
+      "hint": false
+    }
+  ]
+}

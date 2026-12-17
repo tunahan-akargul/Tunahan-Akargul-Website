@@ -1,0 +1,174 @@
+{
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "Önce Docker'ın ne olduğunu öğrenelim"
+    },
+    {
+      "t": "p",
+      "text": "Komutlara ve kurulumlara geçmeden önce Docker'ın gerçekte ne olduğunu anlamak önemli. Docker, geliştiricilerin uygulamaları ve bağımlılıklarını bir container içinde paketlemesine yardım eden bir platformdur. Container, her sistemde tutarlı çalışabilen hafif ve taşınabilir bir birimdir. Yani artık \"bende çalışıyordu\" sorunları yok. Küçük bir proje üzerinde de çalışsanız, büyük ölçekte bir yayına da çıksanız, Docker yazılımınızı geliştirmek, taşımak ve çalıştırmak için daha temiz ve güvenilir bir yol sunar."
+    },
+    {
+      "t": "p",
+      "text": "**Örnek:** Bir yazılım şirketiniz var ve yeni bir çalışan aldınız. Projeyi onun bilgisayarına kurmanız gerekiyor. Bu sorun çıkarabilir. Projeleri kurmak her zaman kolay değildir; zaman ve para kaybına yol açar. Ama Docker var! Artık projeyi tek tıkla başlatabilirsiniz."
+    },
+    {
+      "t": "h2",
+      "text": "Projenizi Docker'a bağlayalım"
+    },
+    {
+      "t": "p",
+      "text": "Docker'ın ne olduğunu öğrendiğimize göre şimdi kullanalım. Önce uygulamamızın nasıl çalışacağını tanımlayan bir Dockerfile oluşturacağız. Sonra bir image oluşturup onu container olarak çalıştıracağız. Adım adım, projenizi farklı ortamlarda taşınabilir ve tutarlı yapmanın ne kadar kolay olduğunu göreceksiniz."
+    },
+    {
+      "t": "h2",
+      "text": "Adımlar"
+    },
+    {
+      "t": "h3",
+      "text": "1) Bir Dockerfile oluşturun"
+    },
+    {
+      "t": "p",
+      "text": "Projenizin ana dizininde `Dockerfile` adında (uzantısız) bir dosya oluşturun. Bu dosya, Docker image'ınızı oluşturmak için gereken talimatları içerecek."
+    },
+    {
+      "t": "h3",
+      "text": "2) Dockerfile talimatlarını yazın"
+    },
+    {
+      "t": "p",
+      "text": "Dosyanın içine temel talimatları ekleyin. Örneğin bir Node.js uygulaması için:"
+    },
+    {
+      "t": "code",
+      "file": "Dockerfile",
+      "lines": [
+        ["FROM node:18", "Temel ortam olarak resmi Node.js 18 image'ını kullanır."],
+        ["WORKDIR /app", "Container içindeki çalışma dizinini /app olarak ayarlar."],
+        ["COPY . .", "Proje klasörünüzdeki her şeyi container'ın /app dizinine kopyalar."],
+        ["RUN npm install", "Tüm proje bağımlılıklarını container içine kurar."],
+        ["CMD [\"npm\", \"start\"]", "Container başladığında npm start çalıştırır; uygulamanız böyle açılır."]
+      ],
+      "hint": true
+    },
+    {
+      "t": "h3",
+      "text": "3) Docker image'ını oluşturun"
+    },
+    {
+      "t": "p",
+      "text": "Terminalinizi açın, proje klasörünüze gidin ve şunu çalıştırın:"
+    },
+    {
+      "t": "code",
+      "file": "Terminal",
+      "lines": [["docker build -t my-app .", "Docker Image'ı build context ile oluşturur."]],
+      "hint": false
+    },
+    {
+      "t": "h3",
+      "text": "4) Docker container'ını çalıştırın"
+    },
+    {
+      "t": "p",
+      "text": "Build işleminden sonra container'ı şu komutla çalıştırabilirsiniz:"
+    },
+    {
+      "t": "code",
+      "file": "Terminal",
+      "lines": [["docker run -p 3000:3000 my-app", "Docker Container'ını çalıştırır."]],
+      "hint": false
+    },
+    {
+      "t": "small",
+      "text": "(Uygulamanızın portu farklıysa 3000 yerine onu yazın.)"
+    },
+    {
+      "t": "h3",
+      "text": "5) Uygulamanızı test edin"
+    },
+    {
+      "t": "p",
+      "text": "Tarayıcınızda [http://localhost:3000](http://localhost:3000) adresine gidin. Her şey yolunda gittiyse uygulamanız Docker içinde çalışıyor olmalı!"
+    },
+    {
+      "t": "h2",
+      "text": "Docker Compose nedir? (isteğe bağlı)",
+      "hr": true
+    },
+    {
+      "t": "p",
+      "text": "Docker Compose, birden çok container'lı Docker uygulamalarını kolayca yönetmenizi sağlayan bir araçtır. Her container'ı uzun docker run komutlarıyla tek tek başlatmak yerine tüm servislerinizi (backend, frontend ve veritabanı gibi) basit bir docker-compose.yml dosyasında tanımlarsınız. Tek bir komutla, docker compose up, hepsini aynı anda başlatabilirsiniz. Birden fazla servisin birlikte sorunsuz çalışması gereken geliştirme ortamlarında özellikle işe yarar."
+    },
+    {
+      "t": "h3",
+      "text": "Docker Compose adımları"
+    },
+    {
+      "t": "h3",
+      "text": "1) docker-compose.yml dosyası oluşturun"
+    },
+    {
+      "t": "p",
+      "text": "Proje ana dizininizde `docker-compose.yml` adında bir dosya oluşturun."
+    },
+    {
+      "t": "h3",
+      "text": "2) Servisleri tanımlayın"
+    },
+    {
+      "t": "p",
+      "text": "Dosyanın içinde uygulamanızı ve diğer servisleri tanımlayın:"
+    },
+    {
+      "t": "code",
+      "file": "docker-compose.yml",
+      "lines": [
+        ["version: \"3\"", "Docker Compose dosya biçimi sürümünü belirtir."],
+        ["services:", "Çalıştırılacak servislerin (container'ların) tanımını başlatır."],
+        ["  app:", "Servise \"app\" adını verir (istediğiniz adı seçebilirsiniz)."],
+        ["    build: .", "Docker'a image'ı bulunduğu dizinden oluşturmasını söyler."],
+        ["    ports:", "Ana makine ile container arasındaki portları eşler."],
+        ["      - \"3000:3000\"", "Makinenizin 3000 portunu container içindeki 3000 portuna eşler."]
+      ],
+      "hint": true
+    },
+    {
+      "t": "h3",
+      "text": "3) Servisleri oluşturun ve başlatın"
+    },
+    {
+      "t": "p",
+      "text": "Terminalinizde şunu çalıştırın:"
+    },
+    {
+      "t": "code",
+      "file": "Terminal",
+      "lines": [["docker compose up --build", "docker-compose.yml içinde tanımlı servisleri oluşturur ve başlatır."]],
+      "hint": false
+    },
+    {
+      "t": "h3",
+      "text": "4) Çalıştığını doğrulayın"
+    },
+    {
+      "t": "p",
+      "text": "[http://localhost:3000](http://localhost:3000) adresine gidin. Uygulamanız çalışıyor olmalı!"
+    },
+    {
+      "t": "h3",
+      "text": "5) Servisleri durdurun"
+    },
+    {
+      "t": "p",
+      "text": "İşiniz bittiğinde her şeyi şu komutla kapatın:"
+    },
+    {
+      "t": "code",
+      "file": "Terminal",
+      "lines": [["docker compose down", "docker-compose.yml içinde tanımlı container'ları durdurur ve kaldırır."]],
+      "hint": false
+    }
+  ]
+}

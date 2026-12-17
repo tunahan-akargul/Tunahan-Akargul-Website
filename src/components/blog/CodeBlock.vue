@@ -1,72 +1,125 @@
-<template>
-  <v-card variant="outlined" class="code-block">
-    <v-card-item class="bg-surface-variant py-2">
-      <v-card-title class="text-body-2 font-weight-medium">
-        {{ filename }}
-      </v-card-title>
-    </v-card-item>
-
-    <v-card-text class="pa-0">
-      <div
-        v-for="line in lines"
-        :key="line.lineNumber"
-        class="code-line d-flex align-start px-4 py-1"
-      >
-        <span class="line-number text-medium-emphasis mr-4 text-right" style="min-width: 24px">
-          {{ line.lineNumber }}
-        </span>
-        <code class="code-text flex-grow-1">{{ line.code }}</code>
-        <span v-if="line.comment" class="hidden-comment text-body-2 text-medium-emphasis ml-4">
-          // {{ line.comment }}
-        </span>
-      </div>
-    </v-card-text>
-  </v-card>
-</template>
-
 <script setup lang="ts">
-import type { CodeLine } from '@/data/blogPosts'
+import { computed, ref } from 'vue'
+import { useI18n } from '../../i18n'
 
-defineProps<{
-  filename: string
-  lines: CodeLine[]
-}>()
+const props = defineProps<{ file: string; lines: string[][] }>()
+const { t } = useI18n()
+const copied = ref(false)
+
+const plain = computed(() => props.lines.map((l) => l[0]).join('\n'))
+async function copy() {
+  try {
+    await navigator.clipboard.writeText(plain.value)
+    copied.value = true
+    setTimeout(() => (copied.value = false), 1600)
+  } catch {
+    /* clipboard unavailable */
+  }
+}
 </script>
 
+<template>
+  <figure class="code">
+    <figcaption>
+      <span>{{ file }}</span>
+      <button type="button" class="copy" @click="copy">{{ copied ? t('blog.copied') : t('blog.copy') }}</button>
+    </figcaption>
+    <div class="body">
+      <div v-for="(l, i) in lines" :key="i" class="line" :tabindex="l[1] ? 0 : undefined">
+        <span class="n" aria-hidden="true">{{ i + 1 }}</span>
+        <code class="c">{{ l[0] }}</code>
+        <span v-if="l[1]" class="note">// {{ l[1] }}</span>
+      </div>
+    </div>
+  </figure>
+</template>
+
 <style scoped>
-.code-block {
-  font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
-  font-size: 0.875rem;
+.code {
+  margin: 18px 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  overflow: hidden;
+}
+figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 8px 8px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-2);
+  font-size: 12px;
+  color: var(--muted);
+}
+.copy {
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: transparent;
+  font-family: inherit;
+  font-size: 12px;
+  color: var(--muted);
+  cursor: pointer;
+  transition:
+    color 0.15s,
+    border-color 0.15s;
+}
+.copy:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+.body {
+  padding: 10px 0;
   overflow-x: auto;
 }
-
-.code-line {
-  transition: background-color 0.15s ease;
-  border-radius: 4px;
+.line {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  min-height: 1.7em;
+  padding: 1px 16px;
+  line-height: 1.7;
+  transition: background 0.15s;
 }
-
-.code-line:hover {
-  background-color: rgb(var(--v-theme-surface-variant));
+.line:hover,
+.line:focus-visible {
+  background: var(--surface-2);
 }
-
-.line-number {
+.n {
+  min-width: 20px;
+  text-align: right;
+  color: var(--border-strong);
   user-select: none;
-  border-right: 1px solid rgb(var(--v-theme-surface-variant));
-  padding-right: 1rem;
 }
-
-.code-text {
+.c {
+  flex: none;
   white-space: pre;
+  font-family: inherit;
 }
-
-.hidden-comment {
-  opacity: 0;
-  transition: opacity 0.2s ease;
-  font-style: italic;
+.note {
+  margin-left: 8px;
   white-space: nowrap;
+  color: var(--accent);
+  opacity: 0;
+  transition: opacity 0.2s;
 }
-
-.code-line:hover .hidden-comment {
-  opacity: 1;
+.line:hover .note,
+.line:focus .note {
+  opacity: 0.9;
+}
+/* touch screens have no hover: show the comments under the code instead */
+@media (pointer: coarse) {
+  .line {
+    flex-wrap: wrap;
+  }
+  .note {
+    flex-basis: 100%;
+    margin: 0 0 4px 36px;
+    opacity: 0.85;
+    white-space: normal;
+  }
 }
 </style>

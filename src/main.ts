@@ -1,12 +1,11 @@
 import { createApp } from 'vue'
+import '@fontsource-variable/inter/wght.css'
+import '@fontsource-variable/unbounded/wght.css'
+import '@fontsource/fragment-mono/latin-400.css'
+import '@fontsource/fragment-mono/latin-ext-400.css'
 import App from './App.vue'
-import vuetify from './plugins/vuetify'
-import router from './router'
-import './assets/styles/main.css'
+import { router } from './router'
+import { vReveal } from './reveal'
+import './style.css'
 
-const app = createApp(App)
-
-app.use(vuetify)
-app.use(router)
-
-app.mount('#app')
+createApp(App).use(router).directive('reveal', vReveal).mount('#app')

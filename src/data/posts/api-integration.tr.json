@@ -1,0 +1,210 @@
+{
+  "blocks": [
+    {
+      "t": "p",
+      "text": "**API (Application Programming Interface, Uygulama Programlama Arayüzü)**, iki yazılım parçasının birbiriyle öngörülebilir bir şekilde konuşmasını sağlayan kurallar ve uç noktalar bütünüdür."
+    },
+    {
+      "t": "callout",
+      "title": "Bir restoran menüsü gibi düşünün:",
+      "items": [
+        "**Siz (istemci uygulama)** menüden bir şey seçersiniz; diyelim ki *'lahmacun'* (bir API endpoint'i).",
+        "**Garson (API)** isteğinizi (lahmacun) mutfağa (sunucu/servis) götürür.",
+        "**Mutfak (backend)** sonucu (lahmacun) hazırlar; bu bir veri ya da bir işlem olabilir.",
+        "**Garson cevabı** size getirir (genelde JSON olarak). Lahmacununuzu yiyebilirsiniz, afiyet olsun!"
+      ],
+      "tone": "primary",
+      "icon": "utensils"
+    },
+    {
+      "t": "h2",
+      "text": "Bir API ne yapar?"
+    },
+    {
+      "t": "p",
+      "text": "API'ler temel olarak 3 şey yapar:"
+    },
+    {
+      "t": "cards",
+      "items": [
+        {
+          "title": "Veriyi güvenle sunar",
+          "text": "Örnek: \"Bana ürün listesini ver.\" İstemcinin veritabanına erişmesine gerek yoktur. Sadece API'yi çağırır."
+        },
+        {
+          "title": "Sistemlerin işlem yapmasını sağlar",
+          "text": "Örnek: \"Sipariş oluştur\", \"Mesaj gönder\", \"Kredi kartından çekim yap\"."
+        },
+        {
+          "title": "İletişimi standartlaştırır",
+          "text": "Farklı uygulamalar birbirlerinin iç kodunu bilmeden entegre olabilir."
+        }
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Neden API'lere ihtiyacımız var?",
+      "hr": true
+    },
+    {
+      "t": "cards",
+      "items": [
+        {
+          "title": "Sorumlulukların ayrılması",
+          "text": "Ön yüz (web/mobil) arayüze, arka yüz ise iş mantığına ve veriye odaklanır. İkisi API ile bağlanır."
+        },
+        {
+          "title": "Yeniden kullanım",
+          "text": "Tek bir backend API şunlara hizmet edebilir:",
+          "chips": ["iOS uygulaması", "Android uygulaması", "Web uygulaması", "Yönetim paneli", "Ortak entegrasyonları"]
+        },
+        {
+          "title": "Şirketler arası entegrasyon",
+          "text": "Ödeme sağlayıcıları, kargo, harita, SMS/e-posta servisleri; neredeyse her zaman API'lerle yapılır."
+        },
+        {
+          "title": "Güvenlik + kontrol",
+          "text": "Veritabanınızı açmak yerine yalnızca izin verilen işlemleri sunarsınız:",
+          "chips": ["kimlik doğrulama", "yetki kontrolleri", "istek sınırlama", "loglama/denetim"]
+        }
+      ],
+      "cols": 2,
+      "rows": true
+    },
+    {
+      "t": "h2",
+      "text": "Basit bir gerçek hayat örneği",
+      "hr": true
+    },
+    {
+      "t": "p",
+      "text": "Bir uygulamaya giriş yaptığınızda:"
+    },
+    {
+      "t": "h4",
+      "text": "İstek"
+    },
+    {
+      "t": "code",
+      "file": "HTTP İsteği",
+      "lines": [
+        ["POST /login", "HTTP metodu ve endpoint"],
+        ["Body: { \"email\": \"...\", \"password\": \"...\" }", "Kimlik bilgilerini taşıyan istek içeriği"]
+      ],
+      "hint": false
+    },
+    {
+      "t": "h4",
+      "text": "Cevap"
+    },
+    {
+      "t": "code",
+      "file": "JSON Cevabı",
+      "lines": [["{ \"accessToken\": \"eyJhbGci...\" }", "Sunucu bir erişim token'ı döndürür"]],
+      "hint": false
+    },
+    {
+      "t": "p",
+      "text": "Sonraki her istek bu token'ı gönderir:"
+    },
+    {
+      "t": "code",
+      "file": "Authorization Header",
+      "lines": [["Authorization: Bearer <token>", "Token, kimliği doğrulanmış her istekle gönderilir"]],
+      "hint": false
+    },
+    {
+      "t": "p",
+      "text": "Böylece API sisteme giden yolun **\"kapı bekçisi\"** olur."
+    },
+    {
+      "t": "callout",
+      "title": "Tek cümlede API",
+      "text": "API, yazılım sistemlerinin nasıl veri isteyip alışveriş yapacağını ya da işlem tetikleyeceğini tanımlayan bir **sözleşmedir**; *iç uygulamayı açığa çıkarmadan*.",
+      "tone": "solid",
+      "icon": "bulb",
+      "hr": true
+    },
+    {
+      "t": "h2",
+      "text": "Bilmeniz gereken temel kavramlar",
+      "hr": true
+    },
+    {
+      "t": "terms",
+      "items": [
+        {
+          "term": "Endpoint",
+          "text": "Belirli bir işlevi sağlayan URL. Örnekler: `/users`, `/login`, `/products`"
+        },
+        {
+          "term": "İstek (Request)",
+          "text": "İstemcinin gönderdiği şey; **metot** (GET, POST vb.), **header'lar** ve **body** içerir."
+        },
+        {
+          "term": "Cevap (Response)",
+          "text": "Sunucunun döndürdüğü şey; **durum kodu** ve **body** (genelde JSON) içerir."
+        },
+        {
+          "term": "HTTP durum kodları",
+          "table": {
+            "head": ["Kod", "Anlamı"],
+            "rows": [
+              ["200", "Tamam"],
+              ["201", "Oluşturuldu"],
+              ["400", "Hatalı İstek"],
+              ["401", "Yetkisiz"],
+              ["403", "Yasak"],
+              ["404", "Bulunamadı"],
+              ["500", "Sunucu Hatası"]
+            ]
+          }
+        },
+        {
+          "term": "Kimlik doğrulama ve yetkilendirme",
+          "text": "**AuthN (Authentication, kimlik doğrulama):** \"Sen kimsin?\" **AuthZ (Authorization, yetkilendirme):** \"Ne yapabilirsin?\""
+        }
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "API entegrasyonu zor olabilir",
+      "hr": true,
+      "icon": "alert",
+      "tone": "warning"
+    },
+    {
+      "t": "p",
+      "text": "Entegrasyon acısının çoğu isteğin *etrafındaki* her şeyden gelir:"
+    },
+    {
+      "t": "list",
+      "items": [
+        "**Kimlik doğrulama** — API anahtarları, OAuth, token yenileme",
+        "**Şema eşleme** — farklı istek/cevap biçimleri arasında",
+        "**Güvenilirlik** — yeniden deneme, zaman aşımı, idempotency",
+        "**İstek limitleri ve performans** — 429'lar, önbellek, toplu istek",
+        "**Gözlemlenebilirlik** — loglama, izleme, denetim kayıtları"
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Bir araç yardımcı olabilir",
+      "hr": true,
+      "icon": "tools",
+      "tone": "success"
+    },
+    {
+      "t": "p",
+      "text": "Tüm \"entegrasyon yapıştırıcısını\" her seferinde sıfırdan yazmak istemiyorsanız bir API entegrasyon aracı kullanabilirsiniz."
+    },
+    {
+      "t": "promo",
+      "logo": "/images/ApiMeet/apimeetLogo.png",
+      "title": "ApiMeet",
+      "text": "Örneğin, üzerinde çalıştığım bir ürün olan ApiMeet, API'leri bağlamanıza ve eşlemeleri ile akışları daha düzenli yönetmenize yardımcı olan seçeneklerden biridir. Tekrarlayan entegrasyon işini üstlenir, siz de uygulamanızı geliştirmeye odaklanırsınız.",
+      "button": "ApiMeet'i ziyaret et",
+      "url": "https://apimeet.com"
+    }
+  ]
+}
