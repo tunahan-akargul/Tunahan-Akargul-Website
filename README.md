@@ -25,7 +25,7 @@ channel. There is no database: Slack is the inbox.
 form (src/components/ContactForm.vue) -> Worker (worker/src/index.ts) -> Slack incoming webhook
 ```
 
-The Worker checks the origin, validates the fields, verifies the Cloudflare Turnstile token, limits each IP to 3 messages
+The Worker checks the origin, validates the fields, verifies the Cloudflare Turnstile token, limits each IP to 10 messages
 an hour and everyone to 30 a day (both counters live in a KV namespace), then posts to Slack. A filled-in hidden field
 (honeypot) gets a fake success and nothing is sent.
 

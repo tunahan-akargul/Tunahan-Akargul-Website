@@ -10,7 +10,7 @@ export interface Env {
 
 // keep in step with src/lib/contactApi.ts in the site
 const LIMITS = { nameMax: 80, emailMax: 200, messageMin: 10, messageMax: 2000 }
-const RATE = { max: 3, windowSeconds: 3600 }
+const RATE = { max: 10, windowSeconds: 3600 }
 // overall cap per UTC day, so a flood from many IPs cannot fill the Slack channel
 const DAILY_MAX = 30
 const MAX_BODY_BYTES = 10_000

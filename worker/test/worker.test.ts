@@ -138,12 +138,12 @@ describe('spam protection', () => {
     assert.equal(res.status, 400)
     assert.equal(slackCalls().length, 0)
   })
-  it('allows 3 messages an hour per IP, then 429', async () => {
-    for (let i = 0; i < 3; i++) assert.equal((await post(good)).status, 200)
+  it('allows 10 messages an hour per IP, then 429', async () => {
+    for (let i = 0; i < 10; i++) assert.equal((await post(good)).status, 200)
     const res = await post(good)
     assert.equal(res.status, 429)
     assert.ok(Number(res.headers.get('Retry-After')) > 0)
-    assert.equal(slackCalls().length, 3)
+    assert.equal(slackCalls().length, 10)
   })
   it('stops everyone after 30 messages in a day, even from different IPs', async () => {
     for (let i = 0; i < 30; i++) assert.equal((await post(good, { 'CF-Connecting-IP': `10.0.0.${i}` })).status, 200)
@@ -158,7 +158,7 @@ describe('spam protection', () => {
     assert.ok(![...kv.store.keys()].some((k) => k.startsWith('day:')))
   })
   it('tracks each IP separately', async () => {
-    for (let i = 0; i < 3; i++) await post(good)
+    for (let i = 0; i < 10; i++) await post(good)
     assert.equal((await post(good, { 'CF-Connecting-IP': '9.9.9.9' })).status, 200)
   })
 })
