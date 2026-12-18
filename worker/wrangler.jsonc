@@ -4,8 +4,9 @@
   "compatibility_date": "2026-06-01",
   "workers_dev": true,
   "vars": {
-    // sites allowed to call this Worker (comma separated)
-    "ALLOWED_ORIGINS": "https://tunahanakargul.site,https://www.tunahanakargul.site,http://localhost:5173",
+    // sites allowed to call this Worker (comma separated). To test the form from your own machine,
+    // temporarily add http://localhost:5173 here and `localhost` to the Turnstile widget's hostnames
+    "ALLOWED_ORIGINS": "https://tunahanakargul.site,https://www.tunahanakargul.site",
   },
   "kv_namespaces": [
     // created with `npx wrangler kv namespace create RATE_LIMIT`

@@ -11,6 +11,8 @@ export interface Env {
 // keep in step with src/lib/contactApi.ts in the site
 const LIMITS = { nameMax: 80, emailMax: 200, messageMin: 10, messageMax: 2000 }
 const RATE = { max: 3, windowSeconds: 3600 }
+// overall cap per UTC day, so a flood from many IPs cannot fill the Slack channel
+const DAILY_MAX = 30
 const MAX_BODY_BYTES = 10_000
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
@@ -40,6 +42,9 @@ export default {
     // bots that fill the hidden field are told it worked, and nothing is sent
     if (verdict.bot) return json({ ok: true }, 200, cors)
 
+    const day = await checkDaily(env.RATE_LIMIT)
+    if (!day.allowed) return json({ error: 'daily_cap' }, 429, { ...cors, 'Retry-After': String(day.retryAfter) })
+
     const ip = request.headers.get('CF-Connecting-IP') ?? 'unknown'
     const limit = await checkRate(env.RATE_LIMIT, ip)
     if (!limit.allowed) return json({ error: 'rate_limited' }, 429, { ...cors, 'Retry-After': String(limit.retryAfter) })
@@ -49,7 +54,7 @@ export default {
     const sent = await postToSlack(env.SLACK_WEBHOOK, verdict.fields)
     if (!sent) return json({ error: 'upstream' }, 502, cors)
     // only delivered messages use up the visitor's quota
-    await limit.record()
+    await Promise.all([limit.record(), day.record()])
     return json({ ok: true }, 200, cors)
   },
 } satisfies ExportedHandler<Env>
@@ -121,6 +126,20 @@ async function checkRate(kv: KVNamespace, ip: string) {
     allowed: n < RATE.max,
     retryAfter: Math.max(exp - now, 1),
     record: () => kv.put(key, JSON.stringify({ n: n + 1, exp }), { expiration: exp }),
+  }
+}
+
+/** Total messages per UTC day, stored in KV; the key expires on its own. */
+async function checkDaily(kv: KVNamespace) {
+  const now = new Date()
+  const key = `day:${now.toISOString().slice(0, 10)}`
+  const n = Number((await kv.get(key)) ?? 0)
+  const endOfDay = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1) / 1000
+  return {
+    allowed: n < DAILY_MAX,
+    retryAfter: Math.max(Math.ceil(endOfDay - now.getTime() / 1000), 1),
+    // KV needs a TTL of at least 60 seconds; keep the key a little past midnight
+    record: () => kv.put(key, String(n + 1), { expirationTtl: 172800 }),
   }
 }
 

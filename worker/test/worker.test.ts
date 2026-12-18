@@ -145,6 +145,18 @@ describe('spam protection', () => {
     assert.ok(Number(res.headers.get('Retry-After')) > 0)
     assert.equal(slackCalls().length, 3)
   })
+  it('stops everyone after 30 messages in a day, even from different IPs', async () => {
+    for (let i = 0; i < 30; i++) assert.equal((await post(good, { 'CF-Connecting-IP': `10.0.0.${i}` })).status, 200)
+    const res = await post(good, { 'CF-Connecting-IP': '10.9.9.9' })
+    assert.equal(res.status, 429)
+    assert.deepEqual(await res.json(), { error: 'daily_cap' })
+    assert.equal(slackCalls().length, 30)
+  })
+  it('does not count a failed Slack call toward the daily cap', async () => {
+    slackOk = false
+    await post(good)
+    assert.ok(![...kv.store.keys()].some((k) => k.startsWith('day:')))
+  })
   it('tracks each IP separately', async () => {
     for (let i = 0; i < 3; i++) await post(good)
     assert.equal((await post(good, { 'CF-Connecting-IP': '9.9.9.9' })).status, 200)
