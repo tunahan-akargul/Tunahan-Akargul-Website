@@ -23,3 +23,7 @@ dist-ssr
 *.sln
 *.sw?
 docs
+
+# Cloudflare Worker
+.wrangler
+.dev.vars

@@ -1,0 +1,16 @@
+{
+  "name": "portfolio-contact",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-06-01",
+  "workers_dev": true,
+  "vars": {
+    // sites allowed to call this Worker (comma separated)
+    "ALLOWED_ORIGINS": "https://tunahanakargul.site,https://www.tunahanakargul.site,http://localhost:5173",
+  },
+  "kv_namespaces": [
+    // created with `npx wrangler kv namespace create RATE_LIMIT`
+    { "binding": "RATE_LIMIT", "id": "7b49e96454414f8087ac3060c11ea8c1" },
+  ],
+  // secrets, set with `npx wrangler secret put <NAME>` (never commit them):
+  //   SLACK_WEBHOOK, TURNSTILE_SECRET
+}
