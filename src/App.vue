@@ -112,13 +112,13 @@ const rememberLang = () => {
 .ambient i:nth-child(1) {
   top: -30vmax;
   left: -22vmax;
-  background: rgba(16, 185, 129, 0.075);
+  background: var(--amb-1);
   animation: drift-a 38s ease-in-out infinite alternate;
 }
 .ambient i:nth-child(2) {
   bottom: -30vmax;
   right: -22vmax;
-  background: rgba(30, 90, 200, 0.07);
+  background: var(--amb-2);
   animation: drift-b 46s ease-in-out infinite alternate;
 }
 .ambient i:nth-child(3) {
@@ -127,7 +127,7 @@ const rememberLang = () => {
   margin: -22vmax 0 0 -22vmax;
   width: 44vmax;
   height: 44vmax;
-  background: rgba(13, 148, 136, 0.035);
+  background: var(--amb-3);
   animation: drift-c 54s ease-in-out infinite alternate;
 }
 @keyframes drift-a {
