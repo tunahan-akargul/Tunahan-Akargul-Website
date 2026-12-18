@@ -2,7 +2,7 @@
 import { contact } from '../data/contact'
 import { useI18n } from '../i18n'
 
-const { t } = useI18n()
+const { t, path } = useI18n()
 </script>
 
 <template>
@@ -10,7 +10,7 @@ const { t } = useI18n()
     <p class="eyebrow">{{ t('cta.eyebrow') }}</p>
     <h2>{{ t('cta.title') }}</h2>
     <p class="text">{{ t('cta.text') }}</p>
-    <a class="btn" :href="`mailto:${contact.email}`">{{ t('cta.email') }}</a>
+    <RouterLink class="btn" :to="path('/contact')">{{ t('cta.message') }}</RouterLink>
     <ul class="links">
       <li v-for="l in contact.links" :key="l.name">
         <a :href="l.url" target="_blank" rel="noopener">{{ l.name }} ↗</a>
