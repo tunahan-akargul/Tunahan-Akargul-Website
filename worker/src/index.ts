@@ -131,11 +131,12 @@ async function verifyTurnstile(secret: string, token: string, ip: string): Promi
     body.set('response', token)
     if (ip !== 'unknown') body.set('remoteip', ip)
     const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body })
-    if (!res.ok) {
-      console.error('turnstile siteverify responded', res.status)
-      return false
+    // siteverify answers 4xx with error codes in the body too, so read it either way
+    const result = (await res.json().catch(() => ({}))) as { success?: boolean; 'error-codes'?: string[] }
+    if (result.success !== true) {
+      console.error('turnstile rejected the token:', res.status, (result['error-codes'] ?? []).join(', '))
     }
-    return ((await res.json()) as { success?: boolean }).success === true
+    return result.success === true
   } catch (err) {
     console.error('turnstile verify failed:', err instanceof Error ? err.message : String(err))
     return false
@@ -177,7 +178,8 @@ async function postToSlack(webhook: string, f: Fields): Promise<boolean> {
     if (!res.ok) console.error('slack webhook responded', res.status)
     return res.ok
   } catch (err) {
-    console.error('slack webhook failed:', err instanceof Error ? err.message : String(err))
+    // never log err.message here: for a bad URL it echoes the webhook secret
+    console.error('slack webhook failed:', err instanceof Error ? err.name : 'unknown error')
     return false
   }
 }

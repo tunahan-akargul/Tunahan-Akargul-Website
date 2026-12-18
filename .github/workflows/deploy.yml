@@ -27,6 +27,10 @@ jobs:
       - run: npm run lint
       - run: npm run format:check
       - run: npm run build
+        env:
+          # both values are public: they end up in the page
+          VITE_CONTACT_API: https://portfolio-contact.tunahan-akargul.workers.dev
+          VITE_TURNSTILE_SITE_KEY: 0x4AAAAAAG2aWBB4H81l5hSX
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
