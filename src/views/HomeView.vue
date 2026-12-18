@@ -26,7 +26,7 @@ const { t, path } = useI18n()
 
         <figure class="photo enter" style="--d: 200ms">
           <span class="halo" aria-hidden="true" />
-          <img src="/images/profile.webp" :alt="t('home.photoAlt')" width="800" height="738" fetchpriority="high" />
+          <img src="/images/ProfilePhoto.jpeg" :alt="t('home.photoAlt')" width="800" height="738" fetchpriority="high" />
           <a class="badge" :href="contact.company.url" target="_blank" rel="noopener">
             <span class="dot" aria-hidden="true" />{{ t('home.badge') }} <strong>{{ contact.company.name }}</strong>
           </a>
