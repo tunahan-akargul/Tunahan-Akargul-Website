@@ -12,7 +12,7 @@ const { t, path } = useI18n()
 <template>
   <div>
     <div class="stage">
-      <HeroBeams />
+      <HeroBeams avoid=".hero .copy" />
       <section class="hero">
         <div class="copy">
           <p class="eyebrow enter">{{ t('home.eyebrow') }}</p>
